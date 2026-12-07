@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm the body fast: what's happening inside</title>
+<style>
+:root{--bg:#f5f8fc;--card:#ffffff;--text:#121a24;--muted:#556273;--line:#dbe3ee;--accent:#1f64c8;--soft:#e6effb;--c1:#1f64c8;--c2:#3b82e6;--c3:#0f3f80;--c4:#6aa3ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0c121a;--card:#141c27;--text:#e8edf3;--muted:#94a1b2;--line:#243042;--accent:#4f9dff;--soft:#16263d;--c1:#4f9dff;--c2:#8ec0ff;--c3:#2f7de0;--c4:#bcd9ff}}
+[data-theme=light]{--bg:#f5f8fc;--card:#ffffff;--text:#121a24;--muted:#556273;--line:#dbe3ee;--accent:#1f64c8;--soft:#e6effb;--c1:#1f64c8;--c2:#3b82e6;--c3:#0f3f80;--c4:#6aa3ec}
+[data-theme=dark]{--bg:#0c121a;--card:#141c27;--text:#e8edf3;--muted:#94a1b2;--line:#243042;--accent:#4f9dff;--soft:#16263d;--c1:#4f9dff;--c2:#8ec0ff;--c3:#2f7de0;--c4:#bcd9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;margin-bottom:22px}
+header .t{flex:1;min-width:260px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);margin:0;font-size:16px}
+button.theme{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+button.theme:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2{font-size:19px;margin:0 0 12px;line-height:1.3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:760px){.lead{grid-template-columns:1fr}}
+.big{font-size:44px;font-weight:600;color:var(--accent);line-height:1}
+.unit{color:var(--muted);font-size:14px}
+.how{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.how div{min-width:110px}
+svg text{font-family:inherit}
+.wave{width:100%;height:auto;display:block}
+.step{position:relative;padding-left:46px;margin-bottom:16px}
+.step:last-child{margin-bottom:0}
+.num{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step b{display:block}
+.step span{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--accent);margin-left:6px;vertical-align:2px;font-weight:500}
+.tag.h{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+.mini h3{font-size:16px;margin:0 0 6px}
+.mini p{margin:0;color:var(--muted);font-size:15px}
+.mini .ico{width:36px;height:36px;margin-bottom:8px}
+.order{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.pill{padding:10px 16px;border-radius:999px;background:var(--soft);color:var(--text);font-weight:500;font-size:15px}
+.arrow{color:var(--muted)}
+blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--soft);font-size:15px}
+blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13px;margin-top:4px}
+.src{font-size:14px;color:var(--muted)}
+.src ol{margin:6px 0 0;padding-left:20px}
+.src a{color:var(--accent)}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.spark{width:100%;height:auto;display:block;margin:4px 0 10px}
+.ev{display:grid;gap:10px}
+.evr{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:12px;align-items:center;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.evr b{font-size:13px;color:var(--muted);font-weight:600}
+.bars{display:flex;gap:4px}
+.bars i{width:18px;height:10px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--accent)}
+.flow{stroke-dasharray:3 15;animation:flow 1.4s linear infinite}
+@keyframes flow{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+.lung{transform-box:fill-box;transform-origin:50% 0;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.94)}40%{transform:scale(1.04)}100%{transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){.flow,.lung{animation:none}}
+.tabs{display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;position:sticky;top:8px;z-index:2}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--card)}
+.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.evh{font-size:13px;font-weight:600;color:var(--accent);margin:14px 0 6px}
+.evh:first-of-type{margin-top:0}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.beat{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="t">
+<h1>Calm the body fast: what's happening inside</h1>
+<p class="sub">The two soothing exercises in a psychologist's protocol, and the physiology behind each. Body first, then the alarm drops, then the thinking brain can help.</p>
+</div>
+<button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">Light / dark</button>
+</header>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-pv">
+<div class="lead">
+<div>
+<h2 id="h-pv">What is polyvagal theory?</h2>
+<p style="margin:0 0 10px">A theory from researcher Stephen Porges about how the vagus nerve, the main nerve of "rest and digest", shapes the body's state. It proposes three states, and that the nervous system scans for safety or danger below conscious awareness. Porges calls this neuroception.</p>
+<p style="margin:0 0 10px">Under threat, the body is thought to move down the ladder: from safe and connected, to fight or flight, to shutdown. Soothing the body helps it climb back up. Both exercises below work on the body first.</p>
+<p style="margin:0;color:var(--muted);font-size:15px">Parts of the theory are debated, especially the ladder and the shutdown state. The core it builds on is well established: the vagus nerve slows the heart.</p>
+<blockquote>"This vagal pathway provides the primary cardio-inhibitory influences on the heart."<cite>Porges, Comprehensive Psychoneuroendocrinology, 2021</cite></blockquote>
+</div>
+<svg class="wave" viewBox="0 0 420 300" role="img" aria-labelledby="lt ld">
+<title id="lt">The three proposed states</title>
+<desc id="ld">A ladder of three states. Top: safe and connected (ventral vagal). Middle: fight or flight (sympathetic). Bottom: shutdown (dorsal vagal). Threat moves down the ladder; soothing helps climb back up.</desc>
+<rect x="60" y="14" width="290" height="78" rx="12" fill="var(--c1)"/>
+<text x="80" y="44" font-size="15" font-weight="700" fill="#ffffff">Safe and connected</text>
+<text x="80" y="64" font-size="12" fill="#ffffff">ventral vagal</text>
+<text x="80" y="80" font-size="12" fill="#ffffff" opacity=".85">calm, social, thinking clearly</text>
+<rect x="60" y="108" width="290" height="78" rx="12" fill="var(--soft)" stroke="var(--c2)" stroke-width="2"/>
+<text x="80" y="138" font-size="15" font-weight="700" fill="var(--text)">Fight or flight</text>
+<text x="80" y="158" font-size="12" fill="var(--muted)">sympathetic</text>
+<text x="80" y="174" font-size="12" fill="var(--muted)">racing, hot, on edge</text>
+<rect x="60" y="202" width="290" height="78" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="80" y="232" font-size="15" font-weight="700" fill="var(--text)">Shutdown</text>
+<text x="80" y="252" font-size="12" fill="var(--muted)">dorsal vagal</text>
+<text x="80" y="268" font-size="12" fill="var(--muted)">flat, foggy, withdrawn</text>
+<defs><marker id="lar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--muted)" stroke-width="1.8"/></marker>
+<marker id="lar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--c1)" stroke-width="1.8"/></marker></defs>
+<path d="M36 40 L 36 250" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#lar)"/>
+<text x="26" y="150" font-size="12" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 26 150)">threat</text>
+<path d="M376 250 L 376 40" stroke="var(--c1)" stroke-width="3" fill="none" marker-end="url(#lar2)"/>
+<text x="394" y="150" font-size="12" fill="var(--c1)" font-weight="600" text-anchor="middle" transform="rotate(90 394 150)">soothing</text>
+</svg>
+</div>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Choose an exercise">
+<button role="tab" id="tab-breath" aria-controls="panel-breath" aria-selected="true" type="button">Long out-breath</button>
+<button role="tab" id="tab-cold" aria-controls="panel-cold" aria-selected="false" type="button" tabindex="-1">Cold water on the face</button>
+</div>
+
+<div role="tabpanel" id="panel-breath" aria-labelledby="tab-breath">
+<section class="card grid" style="display:block;margin-bottom:16px" aria-labelledby="h-heart">
+<div class="lead">
+<div>
+<h2 id="h-heart">1. The heart speeds up on the in-breath and slows on the out-breath</h2>
+<p style="margin:0 0 8px">This is normal, and it's called respiratory sinus arrhythmia. The slowing comes from the vagus nerve, the main nerve of "rest and digest", putting a light brake on the heart. A long out-breath keeps the brake on for longer, so over a minute heart rate settles.</p>
+<div class="how">
+<div><div class="big">4</div><div class="unit">counts in</div></div>
+<div><div class="big">6-8</div><div class="unit">counts out</div></div>
+<div><div class="big">~6</div><div class="unit">breaths a minute: where the heart rhythm swings most</div></div>
+</div>
+<blockquote>"Maximisation of RSA/HRV at around 6 breaths per min has since been confirmed by numerous studies."<cite>Russo et al., Breathe, 2017</cite></blockquote>
+</div>
+<svg class="wave" viewBox="0 0 420 230" role="img" aria-labelledby="wt wd">
+<title id="wt">Breath and heart rate</title>
+<desc id="wd">The breath line rises for a short in-breath and falls for a long out-breath. Heart rate rises during the in-breath and drops during the out-breath.</desc>
+<rect x="20" y="20" width="96" height="170" fill="var(--soft)" opacity=".0"/>
+<rect x="30" y="18" width="84" height="176" rx="6" fill="var(--soft)"/>
+<rect x="114" y="18" width="168" height="176" rx="6" fill="var(--soft)" opacity=".45"/>
+<text x="72" y="210" text-anchor="middle" font-size="13" fill="var(--muted)">In: 4</text>
+<text x="198" y="210" text-anchor="middle" font-size="13" fill="var(--muted)">Out: 6 to 8</text>
+<path d="M30 90 C 70 30, 90 30, 114 34 S 230 95, 282 92 C 320 40, 340 34, 366 36 S 395 60, 410 70" fill="none" stroke="var(--c2)" stroke-width="3"/>
+<text x="296" y="30" font-size="13" fill="var(--c2)">Breath</text>
+<path d="M30 170 C 60 130, 90 118, 114 116 C 150 120, 200 165, 282 172 C 320 132, 345 120, 366 118 S 400 140, 410 150" fill="none" stroke="var(--c1)" stroke-width="3" stroke-dasharray="1 0"/>
+<text x="296" y="190" font-size="13" fill="var(--c1)">Heart rate</text>
+<text x="198" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">vagal brake on</text>
+</svg>
+</div>
+</section>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-brain">
+<div class="lead">
+<div>
+<h2 id="h-brain">2. The breath sends a "we're safe" message up to the brain</h2>
+<div class="step"><div class="num">1</div><b>Lungs and pressure sensors report in</b><span>Stretch sensors in the lungs and pressure sensors in the neck and chest send signals up the vagus nerve.</span></div>
+<div class="step"><div class="num">2</div><b>Brainstem relay <span class="tag">well supported</span></b><span>They land in the nucleus of the solitary tract, the brainstem's switchboard for body signals.</span></div>
+<div class="step"><div class="num">3</div><b>Alarm turns down <span class="tag h">thought to happen</span></b><span>The relay links to the amygdala (threat scanner) and locus coeruleus (adrenaline-style alert centre). Researchers propose slow breathing quietens them.</span></div>
+<div class="step"><div class="num">4</div><b>Thinking brain gets its say back <span class="tag h">mouse evidence</span></b><span>With less alarm, the prefrontal cortex (perspective, planning, self-talk) can do its job. In mice, a frontal circuit slows breathing and calms anxiety.</span></div>
+</div>
+<svg class="wave" viewBox="0 0 460 560" role="img" aria-labelledby="pt pd">
+<title id="pt">Body to brain pathway</title>
+<desc id="pd">A side view of a head and chest. 1: the lungs and pressure sensors send signals up the vagus nerve. 2: they reach the brainstem relay. 3: the threat scanner and alert centre are thought to be dialled down. 4: the thinking brain at the front comes back online.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--c1)" stroke-width="1.8"/></marker>
+<marker id="arm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--muted)" stroke-width="1.8"/></marker>
+<radialGradient id="glow"><stop offset="0" stop-color="var(--c3)" stop-opacity=".45"/><stop offset="1" stop-color="var(--c3)" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M232 22 C 300 20, 346 70, 344 136 C 342 178, 322 204, 300 220 L 292 262 C 292 280, 300 292, 316 300 C 360 314, 392 336, 398 380 L 404 548 L 52 548 L 58 380 C 64 336, 96 314, 140 300 C 158 292, 168 280, 168 262 L 168 240 C 150 238, 138 230, 136 216 L 130 196 L 112 190 C 104 186, 106 178, 112 172 L 122 156 C 112 140, 112 116, 120 92 C 136 48, 180 24, 232 22 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<path d="M150 112 C 148 66, 196 44, 244 46 C 296 48, 326 84, 322 124 C 320 156, 298 172, 270 174 C 236 178, 200 176, 176 162 C 160 152, 151 134, 150 112 Z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<path d="M222 64 C 216 84, 232 92, 226 112 M252 56 C 246 80, 266 90, 260 116 M288 74 C 278 96, 300 110, 290 138 M214 140 C 236 132, 250 150, 274 146 M300 150 C 306 136, 316 130, 318 118" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="180" cy="106" r="42" fill="url(#glow)"/>
+<path d="M156 110 C 154 82, 176 66, 202 68 C 212 92, 208 122, 194 142 C 174 144, 158 132, 156 110 Z" fill="none" stroke="var(--c3)" stroke-width="2.6"/>
+<path d="M258 170 C 262 196, 260 214, 254 234 L 246 276" fill="none" stroke="var(--c1)" stroke-width="12" stroke-linecap="round" opacity=".22"/>
+<ellipse cx="232" cy="150" rx="13" ry="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" transform="rotate(-20 232 150)"/>
+<circle cx="260" cy="188" r="6" fill="var(--card)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="254" cy="224" r="11" fill="var(--c1)"/>
+<path d="M246 216 C 226 194, 208 166, 198 142" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#ar)"/>
+<path d="M249 213 C 245 192, 240 174, 235 162" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arm)"/>
+<path d="M258 214 L 259 199" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arm)"/>
+<g class="lung"><path d="M218 352 C 186 344, 156 372, 150 420 C 146 456, 160 478, 186 474 C 210 470, 222 452, 222 420 Z" fill="var(--soft)" stroke="var(--c2)" stroke-width="2.4"/><path d="M218 372 C 202 386, 190 404, 182 430 M200 392 C 188 396, 176 404, 168 414 M190 412 C 192 430, 192 444, 188 458" fill="none" stroke="var(--c2)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></g>
+<g class="lung"><path d="M278 352 C 310 344, 340 372, 346 420 C 350 456, 336 478, 310 474 C 286 470, 274 452, 274 420 Z" fill="var(--soft)" stroke="var(--c2)" stroke-width="2.4"/><path d="M278 372 C 294 386, 306 404, 314 430 M296 392 C 308 396, 320 404, 328 414 M306 412 C 304 430, 304 444, 308 458" fill="none" stroke="var(--c2)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></g>
+<path d="M248 300 L 248 350 M248 350 L 222 366 M248 350 L 274 366" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round"/>
+<path d="M244 442 C 236 430, 222 434, 224 448 C 226 462, 244 472, 248 478 C 252 472, 270 462, 272 448 C 274 434, 260 430, 252 442 Z" fill="var(--c1)" opacity=".85"/>
+<path d="M248 426 C 238 392, 236 330, 242 290 C 246 264, 250 250, 254 235 M242 388 C 230 392, 218 398, 206 408 M242 392 C 258 396, 274 402, 290 412" fill="none" stroke="var(--c2)" stroke-width="5" stroke-linecap="round"/>
+<path class="flow" d="M248 426 C 238 392, 236 330, 242 290 C 246 264, 250 250, 254 235" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="214" cy="268" r="7" fill="var(--card)" stroke="var(--c2)" stroke-width="2.4"/>
+<path d="M221 265 C 230 258, 238 250, 244 238" fill="none" stroke="var(--c2)" stroke-width="2" marker-end="url(#ar)"/>
+<g stroke="var(--line)" stroke-width="1.5">
+<line x1="352" y1="146" x2="242" y2="150"/><line x1="352" y1="160" x2="268" y2="188"/>
+<line x1="326" y1="304" x2="250" y2="300"/><line x1="124" y1="276" x2="206" y2="268"/>
+<line x1="290" y1="508" x2="256" y2="472"/><line x1="96" y1="448" x2="150" y2="440"/>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle">
+<circle cx="120" cy="420" r="13" fill="var(--accent)"/><text x="120" y="424" fill="var(--card)">1</text>
+<circle cx="294" cy="226" r="13" fill="var(--accent)"/><text x="294" y="230" fill="var(--card)">2</text>
+<circle cx="374" cy="120" r="13" fill="var(--card)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3"/><text x="374" y="124" fill="var(--muted)">3</text>
+<circle cx="140" cy="60" r="13" fill="var(--accent)"/><text x="140" y="64" fill="var(--card)">4</text>
+</g>
+<g font-size="12">
+<text x="312" y="222" font-weight="600" fill="var(--text)">Brainstem relay</text>
+<text x="312" y="238" fill="var(--muted)">"we're safe"</text>
+<text x="356" y="146" font-weight="600" fill="var(--text)">Threat scanner</text>
+<text x="356" y="162" font-weight="600" fill="var(--text)">and alert centre</text>
+<text x="356" y="178" fill="var(--muted)">dialled down</text>
+<text x="24" y="40" font-weight="600" fill="var(--c3)">Thinking brain</text>
+<text x="24" y="56" fill="var(--muted)">back online</text>
+<text x="330" y="300" font-weight="600" fill="var(--c2)">Vagus nerve</text>
+<text x="330" y="316" fill="var(--muted)">about 80% of fibres</text>
+<text x="330" y="332" fill="var(--muted)">carry messages up</text>
+<text x="24" y="278" font-weight="600" fill="var(--text)">Pressure sensors</text>
+<text x="24" y="294" fill="var(--muted)">in neck and chest</text>
+<text x="24" y="452" font-weight="600" fill="var(--text)">Lungs</text>
+<text x="24" y="468" fill="var(--muted)">stretch sensors</text>
+<text x="292" y="514" font-weight="600" fill="var(--text)">Heart</text>
+<text x="292" y="530" fill="var(--muted)">slows on the out-breath</text>
+</g>
+
+</svg>
+</div>
+</section>
+
+<div class="grid g4">
+<div class="card mini">
+<h3>Heart</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="Heart beats spread out as breathing slows"><path d="M4 40 h14 l4-18 l5 34 l4-16 h14 l4-18 l5 34 l4-16 h22 l4-18 l5 34 l4-16 h32 l4-18 l5 34 l4-16 h44" fill="none" stroke="var(--c1)" stroke-width="2.4" stroke-linejoin="round"/><text x="4" y="66" font-size="11" fill="var(--muted)">faster</text><text x="216" y="66" font-size="11" fill="var(--muted)" text-anchor="end">slower, steadier</text></svg>
+<p>Slows on each long out-breath. Its rhythm becomes more variable, a sign of a flexible, settled system.</p></div>
+<div class="card mini">
+<h3>Lungs</h3>
+<svg class="spark" viewBox="0 0 220 84" role="img" aria-label="Fast shallow breathing compared with slow deep breathing"><path d="M4 28 q7-10 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="216" y="11" font-size="11" fill="var(--muted)" text-anchor="end">stressed: ~15 a minute</text><path d="M4 56 C 22 38, 40 38, 58 48 S 96 68, 110 56 C 128 38, 146 38, 164 48 S 202 68, 216 56" fill="none" stroke="var(--c2)" stroke-width="2.6"/><text x="216" y="82" font-size="11" fill="var(--c2)" text-anchor="end">slow breathing: ~6 a minute</text></svg>
+<p>Slower, deeper breaths move air more efficiently. Fast, shallow breathing does the opposite.</p></div>
+<div class="card mini">
+<h3>Blood pressure</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="Pressure signal goes from jagged to smooth and rhythmic"><path d="M4 36 l8-14 l6 22 l7-18 l6 12 l7-16 l6 20 l7-10 l6 8 l6-12 l6 10 C 90 20, 110 52, 130 36 S 170 20, 190 36 S 210 44, 216 40" fill="none" stroke="var(--c3)" stroke-width="2.4" stroke-linejoin="round"/><text x="4" y="66" font-size="11" fill="var(--muted)">jumpy</text><text x="216" y="66" font-size="11" fill="var(--muted)" text-anchor="end">smooth, rhythmic</text></svg>
+<p>Pressure sensors get a steady, rhythmic signal, which adds to the calming effect.</p></div>
+<div class="card mini">
+<h3>Mind</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="A dial moving from alarm towards calm and alert"><path d="M60 62 A 50 50 0 0 1 160 62" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="M60 62 A 50 50 0 0 1 96 15" fill="none" stroke="var(--c4)" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="62" x2="84" y2="28" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="62" r="5" fill="var(--text)"/><text x="40" y="68" font-size="11" fill="var(--muted)" text-anchor="end">calm</text><text x="180" y="68" font-size="11" fill="var(--muted)">alarm</text></svg>
+<p>Less fight or flight, more room for a kinder inner voice: perspective, facts and reassurance.</p></div>
+</div>
+
+</div>
+
+<div role="tabpanel" id="panel-cold" aria-labelledby="tab-cold" hidden>
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-cold1">
+<div class="lead">
+<div>
+<h2 id="h-cold1">1. Cold water on the face slows the heart within seconds</h2>
+<p style="margin:0 0 8px">This is the diving reflex, built into all mammals. Cold on the face, around the eyes and forehead, is picked up by the trigeminal nerve. The brainstem answers through the vagus nerve, which brakes the heart. At the same time, blood vessels in the hands and feet narrow, keeping blood for the heart and brain.</p>
+<p style="margin:0 0 8px"><b>The exercise:</b> splash cool water on the face and around the eyes, for 30 to 60 seconds.</p>
+<div class="how">
+<div><div class="big">33%</div><div class="unit">average drop in heart rate</div></div>
+<div><div class="big">8-10&deg;C</div><div class="unit">water used in the study</div></div>
+<div><div class="big">65</div><div class="unit">healthy adults tested</div></div>
+</div>
+<blockquote>"The regular response to simulated diving is to slow down the HR"<cite>Malinowski et al., Biology, 2023</cite></blockquote>
+</div>
+<svg class="wave" viewBox="0 0 420 250" role="img" aria-labelledby="ct cd">
+<title id="ct">Heart rate during cold water face immersion</title>
+<desc id="cd">Study averages: resting heart rate 79 beats a minute, a brief rise to about 113 at the start, then a drop to about 53.</desc>
+<line x1="40" y1="200" x2="400" y2="200" stroke="var(--line)"/>
+<rect x="110" y="20" width="290" height="180" rx="6" fill="var(--soft)"/>
+<text x="255" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="var(--c1)">Face in cold water</text>
+<path d="M44 112 L 104 112 C 120 112, 124 54, 140 54 C 160 54, 176 150, 220 156 C 260 160, 330 152, 396 150" fill="none" stroke="var(--c1)" stroke-width="3"/>
+<circle cx="70" cy="112" r="6" fill="var(--c1)"/><text x="70" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">79</text><text x="70" y="132" text-anchor="middle" font-size="11" fill="var(--muted)">at rest</text>
+<circle cx="140" cy="54" r="6" fill="var(--card)" stroke="var(--c1)" stroke-width="2.4"/><text x="174" y="62" font-size="13" font-weight="700" fill="var(--text)">113</text><text x="174" y="76" font-size="11" fill="var(--muted)">brief surprise jump</text>
+<circle cx="228" cy="157" r="7" fill="var(--c1)"/><text x="228" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">53</text><text x="300" y="142" text-anchor="middle" font-size="11" fill="var(--muted)">vagal brake on</text>
+<text x="40" y="222" font-size="11" fill="var(--muted)">Heart rate, beats a minute. Study averages, face in 8-10&deg;C water</text>
+<text x="40" y="238" font-size="11" fill="var(--muted)">with a held breath. A splash is a milder version.</text>
+</svg>
+</div>
+</section>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-cold2">
+<div class="lead">
+<div>
+<h2 id="h-cold2">2. A short reflex loop through the brainstem</h2>
+<div class="step"><div class="num">1</div><b>Cold receptors on the face report in <span class="tag">well supported</span></b><span>The trigeminal nerve carries the cold signal from the forehead, eyes and cheeks.</span></div>
+<div class="step"><div class="num">2</div><b>Brainstem reflex centre <span class="tag">well supported</span></b><span>The brainstem links that signal straight to the vagus nerve. It's a reflex, so it doesn't wait for thinking.</span></div>
+<div class="step"><div class="num">3</div><b>The vagus nerve brakes the heart <span class="tag">well supported</span></b><span>Heart rate falls within seconds, often after a brief jump from the surprise.</span></div>
+<div class="step"><div class="num">4</div><b>Vessels in the hands and feet narrow <span class="tag">well supported</span></b><span>Sympathetic nerves tighten blood vessels at the edges, keeping blood for the heart and brain.</span></div>
+</div>
+<svg class="wave" viewBox="0 0 460 560" role="img" aria-labelledby="ft fd">
+<title id="ft">The diving reflex pathway</title>
+<desc id="fd">A side view of the head and chest. 1: cold on the face. 2: the trigeminal nerve carries it to the brainstem. 3: the vagus nerve runs down to slow the heart. 4: vessels in the hands and feet narrow.</desc>
+<defs><marker id="far" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--c1)" stroke-width="1.8"/></marker></defs>
+<path d="M232 22 C 300 20, 346 70, 344 136 C 342 178, 322 204, 300 220 L 292 262 C 292 280, 300 292, 316 300 C 360 314, 392 336, 398 380 L 404 548 L 52 548 L 58 380 C 64 336, 96 314, 140 300 C 158 292, 168 280, 168 262 L 168 240 C 150 238, 138 230, 136 216 L 130 196 L 112 190 C 104 186, 106 178, 112 172 L 122 156 C 112 140, 112 116, 120 92 C 136 48, 180 24, 232 22 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<path d="M150 112 C 148 66, 196 44, 244 46 C 296 48, 326 84, 322 124 C 320 156, 298 172, 270 174 C 236 178, 200 176, 176 162 C 160 152, 151 134, 150 112 Z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<path d="M222 64 C 216 84, 232 92, 226 112 M252 56 C 246 80, 266 90, 260 116 M288 74 C 278 96, 300 110, 290 138" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+<path d="M258 170 C 262 196, 260 214, 254 234 L 246 276" fill="none" stroke="var(--c1)" stroke-width="12" stroke-linecap="round" opacity=".22"/>
+<g fill="var(--c4)" stroke="var(--c2)" stroke-width="1.4">
+<path d="M84 96 C 84 104, 78 108, 78 113 a6 6 0 0 0 12 0 C 90 108, 84 104, 84 96 Z"/>
+<path d="M70 132 C 70 140, 64 144, 64 149 a6 6 0 0 0 12 0 C 76 144, 70 140, 70 132 Z"/>
+<path d="M92 156 C 92 164, 86 168, 86 173 a6 6 0 0 0 12 0 C 98 168, 92 164, 92 156 Z"/>
+</g>
+<path d="M118 110 C 124 120, 124 140, 118 150" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M126 118 C 156 140, 196 186, 246 220" fill="none" stroke="var(--c2)" stroke-width="5" stroke-linecap="round"/>
+<path class="flow" d="M126 118 C 156 140, 196 186, 246 220" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="254" cy="224" r="11" fill="var(--c1)"/>
+<path d="M256 236 C 252 260, 244 300, 242 340 C 240 380, 244 410, 248 430" fill="none" stroke="var(--c1)" stroke-width="5" stroke-linecap="round"/>
+<path class="flow" d="M256 236 C 252 260, 244 300, 242 340 C 240 380, 244 410, 248 430" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
+<path d="M218 352 C 186 344, 156 372, 150 420 C 146 456, 160 478, 186 474 C 210 470, 222 452, 222 420 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<path d="M278 352 C 310 344, 340 372, 346 420 C 350 456, 336 478, 310 474 C 286 470, 274 452, 274 420 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+<g class="beat"><path d="M244 442 C 236 430, 222 434, 224 448 C 226 462, 244 472, 248 478 C 252 472, 270 462, 272 448 C 274 434, 260 430, 252 442 Z" fill="var(--c1)" opacity=".9"/></g>
+<path d="M96 500 L 150 500 M96 512 L 150 512" stroke="var(--c3)" stroke-width="2"/>
+<path d="M156 500 C 170 500, 176 504, 190 504 L 214 504 M156 512 C 170 512, 176 508, 190 508 L 214 508" stroke="var(--c3)" stroke-width="2" fill="none"/>
+<g stroke="var(--line)" stroke-width="1.5">
+<line x1="326" y1="224" x2="268" y2="224"/><line x1="290" y1="514" x2="256" y2="472"/><line x1="330" y1="304" x2="246" y2="304"/>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle">
+<circle cx="60" cy="72" r="13" fill="var(--accent)"/><text x="60" y="76" fill="var(--card)">1</text>
+<circle cx="296" cy="200" r="13" fill="var(--accent)"/><text x="296" y="204" fill="var(--card)">2</text>
+<circle cx="214" cy="420" r="13" fill="var(--accent)"/><text x="214" y="424" fill="var(--card)">3</text>
+<circle cx="70" cy="506" r="13" fill="var(--accent)"/><text x="70" y="510" fill="var(--card)">4</text>
+</g>
+<g font-size="12">
+<text x="24" y="40" font-weight="600" fill="var(--c2)">Cold on the face</text>
+<text x="24" y="56" fill="var(--muted)">forehead, eyes, cheeks</text>
+<text x="150" y="196" font-weight="600" fill="var(--c2)" transform="rotate(36 150 196)">trigeminal nerve</text>
+<text x="330" y="222" font-weight="600" fill="var(--text)">Brainstem</text>
+<text x="330" y="238" fill="var(--muted)">reflex centre</text>
+<text x="334" y="300" font-weight="600" fill="var(--c1)">Vagus nerve</text>
+<text x="334" y="316" fill="var(--muted)">brake on the heart</text>
+<text x="292" y="520" font-weight="600" fill="var(--text)">Heart</text>
+<text x="292" y="536" fill="var(--muted)">slows within seconds</text>
+<text x="96" y="532" fill="var(--muted)">vessels in hands and feet narrow</text>
+</g>
+</svg>
+</div>
+</section>
+
+<div class="grid g4">
+<div class="card mini">
+<h3>Face</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="Water drops on the face"><path d="M60 10 C 60 24, 48 32, 48 42 a12 12 0 0 0 24 0 C 72 32, 60 24, 60 10 Z" fill="var(--c4)" stroke="var(--c2)" stroke-width="2"/><path d="M110 22 C 110 32, 102 38, 102 45 a8 8 0 0 0 16 0 C 118 38, 110 32, 110 22 Z" fill="var(--c4)" stroke="var(--c2)" stroke-width="2"/><path d="M150 14 C 150 26, 140 32, 140 41 a10 10 0 0 0 20 0 C 160 32, 150 26, 150 14 Z" fill="var(--c4)" stroke="var(--c2)" stroke-width="2"/><text x="216" y="66" font-size="11" fill="var(--muted)" text-anchor="end">cooler water, stronger reflex</text></svg>
+<p>Cold receptors around the eyes and forehead are the trigger.</p></div>
+<div class="card mini">
+<h3>Heart</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="Heart beats close together, then spread out"><path d="M4 40 h8 l4-18 l5 34 l4-16 h6 l4-18 l5 34 l4-16 h6 l4-18 l5 34 l4-16 h30 l4-18 l5 34 l4-16 h40 l4-18 l5 34 l4-16 h30" fill="none" stroke="var(--c1)" stroke-width="2.4" stroke-linejoin="round"/><text x="4" y="66" font-size="11" fill="var(--muted)">before</text><text x="216" y="66" font-size="11" fill="var(--muted)" text-anchor="end">seconds later</text></svg>
+<p>Slows within seconds, often after a brief jump from the surprise.</p></div>
+<div class="card mini">
+<h3>Blood vessels</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="A blood vessel narrowing"><path d="M10 18 L 80 18 C 110 18, 120 28, 150 28 L 210 28 M10 50 L 80 50 C 110 50, 120 40, 150 40 L 210 40" fill="none" stroke="var(--c3)" stroke-width="2.6"/><text x="10" y="66" font-size="11" fill="var(--muted)">open</text><text x="210" y="66" font-size="11" fill="var(--muted)" text-anchor="end">narrowed at the edges</text></svg>
+<p>Narrow in the hands and feet, keeping blood for the heart and brain.</p></div>
+<div class="card mini">
+<h3>Breath</h3>
+<svg class="spark" viewBox="0 0 220 70" role="img" aria-label="Breathing, then a held breath"><path d="M4 36 C 16 20, 28 20, 40 36 S 64 52, 76 36 L 210 36" fill="none" stroke="var(--c2)" stroke-width="2.6"/><text x="140" y="26" font-size="11" fill="var(--muted)" text-anchor="middle">held</text><text x="216" y="66" font-size="11" fill="var(--muted)" text-anchor="end">breath hold adds to the effect</text></svg>
+<p>In studies, a held breath plus cold water gives the strongest effect.</p></div>
+</div>
+</div>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-order">
+<div class="lead">
+<div>
+<h2 id="h-order">3. Why soothing comes first</h2>
+<p style="margin:0 0 10px">Under stress, the alarm system has the loudest voice and the thinking brain is partly sidelined. Calming the body first lowers the alarm, which gives perspective, facts and reassurance room to work.</p>
+<p style="margin:0">This follows a psychologist's protocol: notice, let the away thoughts go, validate, <b>soothe</b>, reassure, guide. Reasoning with a harsh inner critic while the alarm is on full is like arguing with a smoke detector.</p>
+<p style="margin:12px 0 0;color:var(--muted);font-size:15px">The state researchers describe is not sleepy: it's calm and alert at the same time.</p>
+</div>
+<svg class="wave" viewBox="0 0 420 270" role="img" aria-labelledby="yt yd">
+<title id="yt">The order of the protocol</title>
+<desc id="yd">An illustrative curve: the alarm level is high at the start, falls during soothing, and is low by the time reasoning and reassurance begin. Not measured data.</desc>
+<rect x="30" y="30" width="110" height="160" rx="8" fill="var(--soft)"/>
+<text x="85" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--c1)">1. Soothe</text>
+<rect x="150" y="30" width="110" height="160" rx="8" fill="var(--soft)" opacity=".6"/>
+<text x="205" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--c1)">2. Alarm drops</text>
+<rect x="270" y="30" width="120" height="160" rx="8" fill="var(--soft)" opacity=".35"/>
+<text x="330" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--c1)">3. Reason, reassure</text>
+<line x1="30" y1="190" x2="390" y2="190" stroke="var(--line)"/>
+<path d="M40 56 C 100 58, 130 120, 205 140 S 320 166, 380 168" fill="none" stroke="var(--c1)" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="40" cy="56" r="7" fill="var(--c1)"/>
+<circle cx="380" cy="168" r="7" fill="var(--c1)"/>
+<text x="44" y="104" font-size="12" fill="var(--text)">Alarm high</text>
+<text x="205" y="124" text-anchor="middle" font-size="12" fill="var(--text)">Body settling</text>
+<text x="372" y="154" text-anchor="end" font-size="12" fill="var(--text)">Calm and alert</text>
+<text x="85" y="212" text-anchor="middle" font-size="11" fill="var(--muted)">out-breath or cold water</text>
+<text x="205" y="212" text-anchor="middle" font-size="11" fill="var(--muted)">heart rate eases</text>
+<text x="330" y="212" text-anchor="middle" font-size="11" fill="var(--muted)">thinking brain online</text>
+<text x="30" y="244" font-size="11" fill="var(--muted)">Alarm level over time. An illustration of the order,</text><text x="30" y="260" font-size="11" fill="var(--muted)">not measured data.</text>
+</svg>
+</div>
+</section>
+
+<div class="grid g2">
+<section class="card" aria-labelledby="h-honest">
+<h2 id="h-honest">The honest bit: how sure is the science?</h2>
+<div class="evh">Long out-breath</div>
+<div class="ev" role="list">
+<div class="evr" role="listitem"><span>Heart slows on the out-breath</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>Peak effect at ~6 breaths a minute</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>Signals reach the brainstem relay</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>Frontal brain slows breathing, calms anxiety</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b>In mice</b></div>
+<div class="evr" role="listitem"><span>Threat scanner and alert centre turn down</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Theory</b></div>
+</div>
+<div class="evh">Cold water on the face</div>
+<div class="ev" role="list">
+<div class="evr" role="listitem"><span>Cold on the face slows the heart</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>Works through the trigeminal and vagus nerves</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>A splash works as well as full immersion</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Less studied</b></div>
+</div>
+<div class="evh">Polyvagal theory</div>
+<div class="ev" role="list">
+<div class="evr" role="listitem"><span>The vagus nerve slows the heart</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>The three-state ladder</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Debated</b></div>
+</div>
+<p style="margin:14px 0 0">The debate is about the explanation, not whether these exercises calm the body. A strong slowing of the heart can be risky with some heart conditions, so check with a GP first if that applies.</p>
+</section>
+<section class="card src" aria-labelledby="h-src">
+<h2 id="h-src" style="color:var(--text)">Sources (read in full or in large part)</h2>
+<ol>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5709795/">Russo, Santarelli and O'Rourke, The physiological effects of slow breathing in the healthy human, Breathe, 2017</a></li>
+<li><a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2019.01176/full">Noble and Hochman, Hypothesis: pulmonary afferent activity patterns during slow, deep breathing, Frontiers in Physiology, 2019</a></li>
+<li><a href="https://www.salk.edu/news-release/neuroscientists-discover-how-the-brain-slows-anxious-breathing/">Salk Institute, Neuroscientists discover how the brain slows anxious breathing, 2024 (mouse study, Nature Neuroscience)</a></li>
+<li><a href="https://www.beyondblue.org.au/mental-health/wellbeing/relaxation-exercises">Beyond Blue, Self-guided relaxation exercises</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10295257/">Malinowski et al., Resting heart rate affects heart response to cold-water face immersion associated with apnea, Biology, 2023</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9216697/">Porges, Polyvagal theory: a biobehavioral journey to sociality, Comprehensive Psychoneuroendocrinology, 2021</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12302812/">Porges, Polyvagal theory: current status, clinical applications, and future directions, Clinical Neuropsychiatry, 2025 (the author's view, including his reply to critics)</a></li>
+</ol>
+</section>
+</div>
+<p class="note">7 December 2026. A summary of the sources listed. Not medical advice.</p>
+</main>
+<script>
+(function(){var b=document.getElementById('theme'),r=document.documentElement;
+b.addEventListener('click',function(){var d=r.getAttribute('data-theme');var dark=d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.setAttribute('data-theme',dark?'light':'dark');});})();
+(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus();}});});})();
+</script>
+</body>
+</html>

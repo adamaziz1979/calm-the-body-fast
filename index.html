@@ -61,11 +61,17 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 @keyframes flow{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
 .lung{transform-box:fill-box;transform-origin:50% 0;animation:breathe 10s ease-in-out infinite}
 @keyframes breathe{0%{transform:scale(.94)}40%{transform:scale(1.04)}100%{transform:scale(.94)}}
-@media (prefers-reduced-motion:reduce){.flow,.lung{animation:none}}
+.trace{stroke-dasharray:2 34;animation:flow 2.4s linear infinite}
+.dim{animation:dim 4s ease-in-out infinite}
+@keyframes dim{0%,100%{opacity:.85}50%{opacity:.4}}
+.surge{transform-box:fill-box;transform-origin:50% 100%;animation:surge 3s ease-in-out infinite}
+@keyframes surge{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.06)}}
+@media (prefers-reduced-motion:reduce){.flow,.lung,.trace,.dim,.surge{animation:none}}
 .tabs{display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;position:sticky;top:8px;z-index:2}
 .tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--accent);color:var(--card)}
 .tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){.tabs{gap:4px;padding:4px}.tabs button{font-size:13px;min-height:44px;padding:4px 3px;line-height:1.25}}
 .evh{font-size:13px;font-weight:600;color:var(--accent);margin:14px 0 6px}
 .evh:first-of-type{margin-top:0}
 .beat{transform-box:fill-box;transform-origin:center;animation:beat 1.6s ease-in-out infinite}
@@ -121,6 +127,7 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 <button role="tab" id="tab-breath" aria-controls="panel-breath" aria-selected="true" type="button">Long out-breath</button>
 <button role="tab" id="tab-cold" aria-controls="panel-cold" aria-selected="false" type="button" tabindex="-1">Cold water on the face</button>
 <button role="tab" id="tab-night" aria-controls="panel-night" aria-selected="false" type="button" tabindex="-1">Waking at 3am</button>
+<button role="tab" id="tab-shut" aria-controls="panel-shut" aria-selected="false" type="button" tabindex="-1">Shutting down</button>
 </div>
 
 <div role="tabpanel" id="panel-breath" aria-labelledby="tab-breath">
@@ -374,13 +381,15 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 <text x="404" y="150" font-size="11" fill="var(--muted)" text-anchor="end">deep</text>
 <rect x="40" y="40" width="160" height="106" rx="8" fill="var(--soft)" opacity=".7"/>
 <path d="M40 34 C55 34,60 138,72 138 S95 50,104 50 C118 50,122 132,134 132 S156 48,164 48 C178 48,182 112,194 112 S214 40,226 38 L240 33 C252 34,256 96,266 96 S290 46,298 46 C312 46,316 88,326 88 S348 42,356 42 C368 42,372 80,382 80 S396 36,402 34" fill="none" stroke="var(--c1)" stroke-width="3"/>
-<circle cx="240" cy="33" r="7" fill="var(--c1)"/>
+<path class="trace" d="M40 34 C55 34,60 138,72 138 S95 50,104 50 C118 50,122 132,134 132 S156 48,164 48 C178 48,182 112,194 112 S214 40,226 38 L240 33 C252 34,256 96,266 96 S290 46,298 46 C312 46,316 88,326 88 S348 42,356 42 C368 42,372 80,382 80 S396 36,402 34" fill="none" stroke="var(--card)" stroke-width="1.4" stroke-linecap="round"/>
+<g class="beat"><circle cx="240" cy="33" r="7" fill="var(--c1)"/></g>
 <line x1="240" y1="40" x2="240" y2="286" stroke="var(--c1)" stroke-width="1.5" stroke-dasharray="4 4"/>
 <text x="232" y="166" font-size="12" fill="var(--text)" text-anchor="end">3am: brief waking + alarm primed</text>
 <text x="232" y="182" font-size="12" font-weight="600" fill="var(--c1)" text-anchor="end">= wide awake</text>
 <text x="40" y="214" font-size="12" font-weight="600" fill="var(--c3)">Cortisol (the normal daily rise)</text>
 <line x1="40" y1="286" x2="402" y2="286" stroke="var(--line)"/>
 <path d="M40 280 C110 282,150 282,180 276 S270 246,310 232 S380 212,402 206" fill="none" stroke="var(--c3)" stroke-width="3"/>
+<path class="trace" d="M40 280 C110 282,150 282,180 276 S270 246,310 232 S380 212,402 206" fill="none" stroke="var(--card)" stroke-width="1.4" stroke-linecap="round"/>
 <text x="40" y="304" text-anchor="middle" font-size="11" fill="var(--muted)">10pm</text>
 <text x="120" y="304" text-anchor="middle" font-size="11" fill="var(--muted)">12am</text>
 <text x="200" y="304" text-anchor="middle" font-size="11" fill="var(--muted)">2am</text>
@@ -416,9 +425,13 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 <text x="80" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Stress chemicals up,</text>
 <text x="80" y="172" text-anchor="middle" font-size="12" fill="var(--muted)">more alert</text>
 <path d="M298 44 Q 345 60 340 126" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#oar)"/>
+<path class="trace" d="M298 44 Q 345 60 340 126" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M340 192 Q 345 262 300 276" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#oar)"/>
+<path class="trace" d="M340 192 Q 345 262 300 276" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M120 276 Q 74 262 80 192" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#oar)"/>
+<path class="trace" d="M120 276 Q 74 262 80 192" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M80 126 Q 74 60 120 44" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#oar)"/>
+<path class="trace" d="M80 126 Q 74 60 120 44" fill="none" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round"/>
 <text x="210" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="var(--c1)">the 3am loop</text>
 <text x="210" y="176" text-anchor="middle" font-size="11" fill="var(--muted)">break it anywhere</text>
 </svg>
@@ -487,6 +500,127 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 <li><a href="https://www.med.upenn.edu/cbti/assets/user-content/documents/Harvey2005_ACognitiveTheoryandTherapyforChronicInsomnia.pdf">Harvey, A cognitive theory and therapy for chronic insomnia, Journal of Cognitive Psychotherapy, 2005</a></li>
 <li><a href="https://doi.org/10.1016/j.smrv.2022.101713">Akram et al., Sleep-related attentional and interpretive-bias in insomnia: a systematic review and meta-analysis, Sleep Medicine Reviews, 2023</a></li>
 <li><a href="https://www.sleephealthfoundation.org.au/sleep-disorders/cognitive-behavioural-therapy-for-insomnia-cbt-i">Sleep Health Foundation, Cognitive behavioural therapy for insomnia (CBT-I), 2026</a></li>
+</ol>
+</section>
+</div>
+</div>
+
+<div role="tabpanel" id="panel-shut" aria-labelledby="tab-shut" hidden>
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-pfc">
+<div class="lead">
+<div>
+<h2 id="h-pfc">1. Under stress, the planning brain goes offline</h2>
+<p style="margin:0 0 10px">The prefrontal cortex, just behind the forehead, is the brain's planner. It holds things in mind, weighs options, holds back impulses and keeps emotions in check.</p>
+<p style="margin:0 0 10px">When stress feels out of control, the amygdala (the brain's threat detector) sets off a surge of stress chemicals, noradrenaline and dopamine. They weaken the planner's connections, and control switches to older, faster circuits: habits and raw emotion. That's why the strategies you know can feel out of reach in the moment.</p>
+<p style="margin:0;color:var(--muted);font-size:15px">Feeling in control matters. In studies, people who felt out of control were impaired, while people who felt in control often weren't.</p>
+<blockquote>"switches the control of behaviour and emotion to more primitive brain circuits"<cite>Arnsten, Nature Reviews Neuroscience, 2009</cite></blockquote>
+</div>
+<svg class="wave" viewBox="0 0 420 300" role="img" aria-labelledby="pft pfd">
+<title id="pft">Planner and alarm, calm and overwhelmed</title>
+<desc id="pfd">Two pairs of bars. Calm and in control: the planner (prefrontal cortex) is tall and the alarm (amygdala) is low. Overwhelmed and out of control: the planner is low and fading, and the alarm is tall. An illustration, not measured data.</desc>
+<text x="40" y="20" font-size="12" fill="var(--muted)"><tspan font-weight="700" fill="var(--c1)">Planner</tspan> = prefrontal cortex   <tspan font-weight="700" fill="var(--c3)">Alarm</tspan> = amygdala</text>
+<line x1="30" y1="226" x2="400" y2="226" stroke="var(--line)"/>
+<rect x="58" y="70" width="54" height="156" rx="6" fill="var(--c1)"/>
+<rect x="124" y="176" width="54" height="50" rx="6" fill="var(--c3)" opacity=".75"/>
+<rect class="dim" x="246" y="184" width="54" height="42" rx="6" fill="var(--c1)"/>
+<rect x="246" y="70" width="54" height="156" rx="6" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>
+<rect class="surge" x="312" y="56" width="54" height="170" rx="6" fill="var(--c3)"/>
+<text x="85" y="244" text-anchor="middle" font-size="12" fill="var(--text)">planner</text>
+<text x="151" y="244" text-anchor="middle" font-size="12" fill="var(--text)">alarm</text>
+<text x="273" y="244" text-anchor="middle" font-size="12" fill="var(--text)">planner</text>
+<text x="339" y="244" text-anchor="middle" font-size="12" fill="var(--text)">alarm</text>
+<text x="118" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="var(--c1)">Calm, in control</text>
+<text x="306" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="var(--c3)">Overwhelmed</text>
+<text x="273" y="62" text-anchor="middle" font-size="11" fill="var(--muted)">offline</text>
+<text x="30" y="292" font-size="11" fill="var(--muted)">An illustration, not measured data.</text>
+</svg>
+</div>
+</section>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-casc">
+<div class="lead">
+<div>
+<h2 id="h-casc">2. Fight, flight, freeze, then shutdown</h2>
+<p style="margin:0 0 10px">The body has a set sequence of responses to danger, seen across animals as well as people. Researchers call it the defence cascade. First arousal: the heart and breathing speed up. Then fight or flight. If that isn't possible, freeze: still, tense and on alert.</p>
+<p style="margin:0 0 10px">When a threat feels inescapable, the last resort is immobility. In its deepest form, collapsed immobility, the heart slows and the muscles go slack. It's the bottom rung of the ladder at the top of this page: flat, foggy and withdrawn.</p>
+<p style="margin:0;color:var(--muted);font-size:15px">None of this is a choice or a weakness. They're old survival responses that switch on by themselves.</p>
+<blockquote>"tonic immobility and collapsed immobility are responses of last resort to inescapable threat"<cite>Kozlowska et al., Harvard Review of Psychiatry, 2015</cite></blockquote>
+</div>
+<svg class="wave" viewBox="0 0 420 300" role="img" aria-labelledby="cct ccd">
+<title id="cct">The defence cascade</title>
+<desc id="ccd">Four steps going down like stairs: arousal (heart and breathing speed up), fight or flight (push back or get away), freeze (still, tense, on alert), and shutdown (heart slows, muscles go slack). The less escape seems possible, the further down it goes.</desc>
+<defs><marker id="car" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--c1)" stroke-width="1.8"/></marker></defs>
+<rect x="10" y="20" width="180" height="50" rx="10" fill="var(--soft)" stroke="var(--c2)" stroke-width="2"/>
+<text x="100" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Arousal</text>
+<text x="100" y="58" text-anchor="middle" font-size="11" fill="var(--muted)">heart and breathing speed up</text>
+<rect x="80" y="90" width="180" height="50" rx="10" fill="var(--soft)" stroke="var(--c2)" stroke-width="2"/>
+<text x="170" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Fight or flight</text>
+<text x="170" y="128" text-anchor="middle" font-size="11" fill="var(--muted)">push back or get away</text>
+<rect x="150" y="160" width="180" height="50" rx="10" fill="var(--soft)" stroke="var(--c2)" stroke-width="2"/>
+<text x="240" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Freeze</text>
+<text x="240" y="198" text-anchor="middle" font-size="11" fill="var(--muted)">still, tense, on alert</text>
+<rect x="220" y="230" width="190" height="50" rx="10" fill="var(--c1)"/>
+<text x="315" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Shutdown</text>
+<text x="315" y="268" text-anchor="middle" font-size="11" fill="#ffffff">heart slows, muscles go slack</text>
+<path d="M190 45 Q 232 48 232 86" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#car)"/>
+<path class="trace" d="M190 45 Q 232 48 232 86" fill="none" stroke="var(--card)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M260 115 Q 302 118 302 156" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#car)"/>
+<path class="trace" d="M260 115 Q 302 118 302 156" fill="none" stroke="var(--card)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M330 185 Q 372 188 372 226" fill="none" stroke="var(--c1)" stroke-width="2.4" marker-end="url(#car)"/>
+<path class="trace" d="M330 185 Q 372 188 372 226" fill="none" stroke="var(--card)" stroke-width="1.4" stroke-linecap="round"/>
+<text x="10" y="252" font-size="11" fill="var(--muted)">The less escape seems possible,</text>
+<text x="10" y="268" font-size="11" fill="var(--muted)">the further down it goes.</text>
+<text x="10" y="294" font-size="11" fill="var(--muted)">After Kozlowska et al., 2015. An illustration.</text>
+</svg>
+</div>
+</section>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-child">
+<h2 id="h-child">3. The child alone in his room</h2>
+<p style="margin:0 0 10px">In therapy, this kind of shutdown can be understood as an old way of coping coming back. A child whose distress isn't soothed learns to sit with the pain alone: going numb, pulling away, feeling that no one is coming.</p>
+<p style="margin:0 0 10px">As an adult, a knock-back can set off a smaller version of the same pattern. With the planner offline, there's no strategy to reach for, just the feeling of being small and helpless. It can happen even in a room full of people.</p>
+<p style="margin:0 0 10px">Research on soothing explains why. Soothing is learnt from being cared for: a parent's closeness calms a child's body. When there's more threat than soothing early on, that system gets less practice, and as adults people can find it hard to feel reassured, even when the facts are on their side.</p>
+<blockquote>"the part of A that strategises is offline, leaving A in a numbed, childlike, helpless state, akin to a young child alone in his room."<cite>Therapy session summary, 2 December 2026</cite></blockquote>
+</section>
+
+<section class="card" style="margin-bottom:16px" aria-labelledby="h-online">
+<h2 id="h-online">4. Coming back online</h2>
+<p style="margin:0 0 14px">The aim is to turn a passive shutdown (frozen, numb) into an active moment, then let the planner come back.</p>
+<div class="grid g4" style="margin-bottom:0">
+<div class="card mini"><h3>Name it</h3><p>"I'm in shutdown." Naming it is the first active step, and a reminder that it's a survival response, not the truth about you.</p></div>
+<div class="card mini"><h3>Soothe the body first</h3><p>Cold water on the face or a long out-breath (see the other tabs). With the alarm lower, the planner has room to come back.</p></div>
+<div class="card mini"><h3>Be the kind parent</h3><p>Speak to yourself the way you'd speak to a distressed child. Kindness has a soothing effect on the body, not just the mind.</p></div>
+<div class="card mini"><h3>Take back a little control</h3><p>One small choice: stand up, step outside, write the raw thoughts down. Feeling in control helps protect the planner.</p></div>
+</div>
+<blockquote>"The caring behaviour of the parent, especially physical proximity, has a soothing effect on the infant's physiology."<cite>Gilbert, Advances in Psychiatric Treatment, 2009</cite></blockquote>
+</section>
+
+<div class="grid g2">
+<section class="card" aria-labelledby="h-honest-s">
+<h2 id="h-honest-s">The honest bit: how sure is the science?</h2>
+<div class="evh">Shutting down</div>
+<div class="ev" role="list">
+<div class="evr" role="listitem"><span>Stress weakens the prefrontal cortex</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>Feeling out of control makes it worse</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b>Likely</b></div>
+<div class="evr" role="listitem"><span>Freeze and shutdown are inbuilt defence responses</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b>Likely</b></div>
+<div class="evr" role="listitem"><span>Soothing is learnt from being cared for</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b>Likely</b></div>
+<div class="evr" role="listitem"><span>A low-mood shutdown is the same response</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Theory</b></div>
+<div class="evr" role="listitem"><span>Old childhood coping returns under stress</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Clinical view</b></div>
+</div>
+<div class="evh">Polyvagal theory</div>
+<div class="ev" role="list">
+<div class="evr" role="listitem"><span>The vagus nerve slows the heart</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Strong</b></div>
+<div class="evr" role="listitem"><span>The three-state ladder</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Debated</b></div>
+</div>
+<p style="margin:14px 0 0">The brain science on stress and the prefrontal cortex is solid, mostly from animal studies backed by human ones. Linking it to everyday low moods and childhood patterns is a clinical way of making sense of it, not a lab finding.</p>
+</section>
+<section class="card src" aria-labelledby="h-src-s">
+<h2 id="h-src-s" style="color:var(--text)">Sources (read in full or in large part)</h2>
+<ol>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/">Arnsten, Stress signalling pathways that impair prefrontal cortex structure and function, Nature Reviews Neuroscience, 2009</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4495877/">Kozlowska, Walker, McLean and Carrive, Fear and the defense cascade: clinical implications and management, Harvard Review of Psychiatry, 2015</a></li>
+<li><a href="https://www.cambridge.org/core/journals/advances-in-psychiatric-treatment/article/introducing-compassionfocused-therapy/ECBC8B7B87E90ABB58C4530CDEE04088">Gilbert, Introducing compassion-focused therapy, Advances in Psychiatric Treatment, 2009</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9216697/">Porges, Polyvagal theory: a biobehavioral journey to sociality, Comprehensive Psychoneuroendocrinology, 2021</a></li>
 </ol>
 </section>
 </div>
@@ -567,13 +701,13 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 </section>
 </div>
 </div>
-<p class="note">7 December 2026, updated 14 December 2026 (waking at night). A summary of the sources listed. Not medical advice.</p>
+<p class="note">7 December 2026, updated 15 December 2026 (waking at night, shutting down). A summary of the sources listed. Not medical advice.</p>
 </main>
 <script>
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
 b.addEventListener('click',function(){var d=r.getAttribute('data-theme');var dark=d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.setAttribute('data-theme',dark?'light':'dark');});})();
 (function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});var sh=document.getElementById('shared-ex');if(sh)sh.hidden=t.id==='tab-night';[].forEach.call(document.querySelectorAll('[data-tab]'),function(d){d.hidden=d.getAttribute('data-tab')!==t.id;});}
+function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});var sh=document.getElementById('shared-ex');if(sh)sh.hidden=(t.id==='tab-night'||t.id==='tab-shut');[].forEach.call(document.querySelectorAll('[data-tab]'),function(d){d.hidden=d.getAttribute('data-tab')!==t.id;});}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus();}});});})();
 </script>
 </body>

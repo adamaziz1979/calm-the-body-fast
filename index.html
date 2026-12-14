@@ -66,7 +66,11 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 @keyframes dim{0%,100%{opacity:.85}50%{opacity:.4}}
 .surge{transform-box:fill-box;transform-origin:50% 100%;animation:surge 3s ease-in-out infinite}
 @keyframes surge{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.06)}}
-@media (prefers-reduced-motion:reduce){.flow,.lung,.trace,.dim,.surge{animation:none}}
+.hunch{transform-box:fill-box;transform-origin:50% 100%;animation:hunch 5s ease-in-out infinite}
+@keyframes hunch{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+.glow{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.flow,.lung,.trace,.dim,.surge,.hunch,.glow{animation:none}}
 .tabs{display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;position:sticky;top:8px;z-index:2}
 .tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--accent);color:var(--card)}
@@ -576,11 +580,56 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:13p
 </section>
 
 <section class="card" style="margin-bottom:16px" aria-labelledby="h-child">
+<div class="lead">
+<div>
 <h2 id="h-child">3. The child alone in his room</h2>
 <p style="margin:0 0 10px">In therapy, this kind of shutdown can be understood as an old way of coping coming back. A child whose distress isn't soothed learns to sit with the pain alone: going numb, pulling away, feeling that no one is coming.</p>
 <p style="margin:0 0 10px">As an adult, a knock-back can set off a smaller version of the same pattern. With the planner offline, there's no strategy to reach for, just the feeling of being small and helpless. It can happen even in a room full of people.</p>
 <p style="margin:0 0 10px">Research on soothing explains why. Soothing is learnt from being cared for: a parent's closeness calms a child's body. When there's more threat than soothing early on, that system gets less practice, and as adults people can find it hard to feel reassured, even when the facts are on their side.</p>
 <blockquote>"the part of A that strategises is offline, leaving A in a numbed, childlike, helpless state, akin to a young child alone in his room."<cite>Therapy session summary, 2 December 2026</cite></blockquote>
+</div>
+<svg class="wave" viewBox="0 0 420 300" role="img" aria-labelledby="cht chd">
+<title id="cht">A child alone in his room at night</title>
+<desc id="chd">A small boy sits on his bed in a dim bedroom at night, his back hunched, arms wrapped around his knees and his face hidden against them. His teddy bear lies on the floor across the room, out of reach. Stars show through the window. The door on the far side is slightly open, with a thin line of warm light coming through. An illustration.</desc>
+<rect x="20" y="16" width="380" height="234" rx="8" fill="var(--soft)"/>
+<rect x="20" y="250" width="380" height="30" rx="4" fill="var(--line)" opacity=".55"/>
+<line x1="20" y1="244" x2="400" y2="244" stroke="var(--line)" stroke-width="2"/>
+<rect x="56" y="40" width="88" height="80" rx="4" fill="#1f2a44" stroke="var(--line)" stroke-width="3"/>
+<circle cx="122" cy="62" r="9" fill="#f4e7b8"/><circle cx="127" cy="58" r="8" fill="#1f2a44"/>
+<circle cx="74" cy="56" r="1.6" fill="#f4e7b8"/><circle cx="92" cy="98" r="1.4" fill="#f4e7b8"/><circle cx="130" cy="96" r="1.6" fill="#f4e7b8"/><circle cx="84" cy="76" r="1.2" fill="#f4e7b8"/>
+<line x1="100" y1="40" x2="100" y2="120" stroke="var(--line)" stroke-width="3"/>
+<line x1="56" y1="80" x2="144" y2="80" stroke="var(--line)" stroke-width="3"/>
+<rect x="26" y="170" width="8" height="80" rx="3" fill="var(--c2)" opacity=".7"/>
+<rect x="30" y="204" width="170" height="30" rx="5" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<ellipse cx="52" cy="200" rx="17" ry="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<path d="M68 196 H198 Q202 196 202 204 V226 Q150 232 68 222 Z" fill="var(--c2)" opacity=".45"/>
+<rect x="192" y="232" width="6" height="18" fill="var(--c2)" opacity=".7"/>
+<rect x="306" y="96" width="66" height="154" rx="3" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<circle cx="316" cy="176" r="3" fill="var(--line)"/>
+<rect class="glow" x="300" y="96" width="5" height="154" fill="#f2c94c"/>
+<polygon class="glow" points="300,250 305,250 268,280 238,280" fill="#f2c94c" opacity=".35"/>
+<g transform="translate(282 236) rotate(-18)">
+<circle cx="-6" cy="-15" r="3.5" fill="#a77b52"/><circle cx="6" cy="-15" r="3.5" fill="#a77b52"/>
+<circle cx="0" cy="-10" r="7" fill="#b88a5e"/>
+<ellipse cx="0" cy="3" rx="9" ry="10" fill="#b88a5e"/>
+<circle cx="-2" cy="-11" r="1" fill="#3b2a20"/><circle cx="2.5" cy="-11" r="1" fill="#3b2a20"/>
+</g>
+<ellipse cx="132" cy="199" rx="44" ry="4" fill="var(--line)" opacity=".7"/>
+<g transform="translate(-76 -52)">
+<g class="hunch">
+<path d="M184 243 L224 210" stroke="#3d5a80" stroke-width="17" stroke-linecap="round"/>
+<path d="M224 210 L231 241" stroke="#3d5a80" stroke-width="15" stroke-linecap="round"/>
+<ellipse cx="238" cy="246" rx="11" ry="5" fill="#2b2b2b"/>
+<path d="M166 249 C158 228 164 208 182 200 C194 195 205 197 210 204 L208 232 C196 244 184 250 166 249 Z" fill="var(--c1)"/>
+<circle cx="211" cy="191" r="15" fill="#e0b08a"/>
+<path d="M196 195 C192 180 204 171 216 174 C224 176 228 182 226 188 C218 183 208 184 200 196 Z" fill="#3b2a20"/>
+<path d="M190 207 Q 208 232 230 224" fill="none" stroke="var(--c1)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="231" cy="223" r="5" fill="#e0b08a"/>
+</g>
+</g>
+<text x="20" y="296" font-size="11" fill="var(--muted)">An illustration.</text>
+</svg>
+</div>
 </section>
 
 <section class="card" style="margin-bottom:16px" aria-labelledby="h-online">
